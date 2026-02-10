@@ -1,0 +1,333 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Daraja M-Pesa Gateway API",
+    "description": "Comprehensive API documentation for Daraja M-Pesa Gateway Service. This service provides seamless integration with Safaricom's M-Pesa Daraja API, enabling STK Push payments, payment confirmations, validations, and merchant configuration management.",
+    "contact": {
+      "name": "Daraja API Support",
+      "url": "https://github.com/wmjuguna/daraja",
+      "email": "support@daraja.io"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:30005",
+      "description": "Local Server"
+    },
+    {
+      "url": "https://cheddar.sarafrika.com",
+      "description": "Production Server"
+    }
+  ],
+  "security": [
+    {
+      "oidc": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "STK Push",
+      "description": "STK Push payment initiation and callback handling"
+    },
+    {
+      "name": "Payment Processing",
+      "description": "Payment confirmation and validation endpoints"
+    },
+    {
+      "name": "Configuration Management",
+      "description": "Merchant paybill configuration management"
+    },
+    {
+      "name": "Payment Reports",
+      "description": "Payment transaction reporting and analytics"
+    }
+  ],
+  "paths": {
+    "/mobile/configure-paybill/{uuid}": {
+      "put": {
+        "tags": [
+          "Configuration Management"
+        ],
+        "summary": "Update Paybill Configuration",
+        "description": "Updates an existing merchant paybill configuration identified by UUID. All configuration fields can be updated.",
+        "operationId": "updatePaybillConfiguration",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the configuration to update",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaybillConfigRequest"
+              },
+              "encoding": {
+                "paybillConfig": {
+                  "contentType": "*/*"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Configuration updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/API Response Template"
+                },
+                "examples": {
+                  "Updated Configuration": {
+                    "description": "Updated Configuration",
+                    "value": {
+                      "data": {
+                        "uuid": "550e8400-e29b-41d4-a716-446655440000",
+                        "paybill_no": 174379,
+                        "organisation_name": "Example Ltd",
+                        "confirmation_url": "https://yourdomain.com/confirm",
+                        "validation_url": "https://yourdomain.com/validate",
+                        "stk_callback_url": "https://yourdomain.com/mobile/stk",
+                        "response_type": "Completed"
+                      },
+                      "message": "Configurations Updated Successfully",
+                      "error": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Configuration not found",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/mobile/configure-paybill": {
+      "get": {
+        "tags": [
+          "Configuration Management"
+        ],
+        "summary": "Get All Paybill Configurations",
+        "description": "Retrieves all merchant paybill configurations with pagination support. Sensitive data like secrets are masked in the response.",
+        "operationId": "allConfigurations",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number for pagination (0-based)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Number of items per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Configurations retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/API Response Template"
+                },
+                "examples": {
+                  "Configurations List": {
+                    "description": "Configurations List",
+                    "value": {
+                      "data": [
+                        {
+                          "uuid": "550e8400-e29b-41d4-a716-446655440000",
+                          "paybill_no": 174379,
+                          "organisation_name": "Example Ltd",
+                          "confirmation_url": "https://yourdomain.com/confirm",
+                          "validation_url": "https://yourdomain.com/validate",
+                          "stk_callback_url": "https://yourdomain.com/mobile/stk",
+                          "response_type": "Completed"
+                        }
+                      ],
+                      "message": "Data retrieved Successfully",
+                      "error": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Configuration Management"
+        ],
+        "summary": "Create Paybill Configuration",
+        "description": "Creates a new merchant paybill configuration for M-Pesa integration. This stores merchant credentials and settings.",
+        "operationId": "configurePaybill",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaybillConfigRequest"
+              },
+              "encoding": {
+                "paybillConfig": {
+                  "contentType": "*/*"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Paybill configuration created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/API Response Template"
+                },
+                "examples": {
+                  "Configuration Created": {
+                    "description": "Configuration Created",
+                    "value": {
+                      "data": {
+                        "uuid": "550e8400-e29b-41d4-a716-446655440000",
+                        "paybill_no": 174379,
+                        "organisation_name": "Example Ltd",
+                        "confirmation_url": "https://yourdomain.com/confirm",
+                        "validation_url": "https://yourdomain.com/validate",
+                        "stk_callback_url": "https://yourdomain.com/mobile/stk",
+                        "response_type": "Completed"
+                      },
+                      "message": "Configuration created successfully",
+                      "error": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid configuration data",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PaybillConfigRequest": {
+        "type": "object",
+        "description": "Paybill configuration details",
+        "properties": {
+          "paybill_no": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Merchant paybill number",
+            "example": 174379
+          },
+          "organisation_name": {
+            "type": "string",
+            "description": "Organisation name",
+            "example": "Example Ltd"
+          },
+          "consumer_secret": {
+            "type": "string",
+            "description": "Consumer secret",
+            "example": "your-consumer-secret"
+          },
+          "consumer_key": {
+            "type": "string",
+            "description": "Consumer key",
+            "example": "your-consumer-key"
+          },
+          "pass_key": {
+            "type": "string",
+            "description": "Pass key",
+            "example": "your-passkey-here"
+          },
+          "confirmation_url": {
+            "type": "string",
+            "description": "Confirmation URL",
+            "example": "https://example.com/mobile/confirm/payment"
+          },
+          "validation_url": {
+            "type": "string",
+            "description": "Validation URL",
+            "example": "https://example.com/mobile/validate/payment"
+          },
+          "stk_callback_url": {
+            "type": "string",
+            "description": "STK callback URL",
+            "example": "https://example.com/mobile/stk"
+          },
+          "response_type": {
+            "type": "string",
+            "description": "Response type",
+            "example": "Completed"
+          }
+        }
+      },
+      "API Response Template": {
+        "type": "object",
+        "description": "Standard response wrapper for all API endpoints containing data, message, and error fields",
+        "properties": {
+          "data": {
+            "description": "Response data payload - can be any type depending on the endpoint"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message describing the operation result",
+            "example": "Operation completed successfully"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message if the operation failed",
+            "example": "Validation failed: Invalid phone number format"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://signin.sarafrika.com/realms/sarafrika/.well-known/openid-configuration"
+      }
+    }
+  }
+}

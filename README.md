@@ -33,14 +33,17 @@ pnpm dev
 
 Open `http://localhost:3000`.
 
-## NextAuth demo login
+## NextAuth Keycloak login
 
 An App Router auth route is configured at `src/app/api/auth/[...nextauth]/route.ts`.
 
-The demo credentials provider accepts:
+Set the following variables in `.env.local`:
 
-- username: `demo`
-- password: `demo123`
+- `KEYCLOAK_CLIENT_ID`
+- `KEYCLOAK_CLIENT_SECRET`
+- `KEYCLOAK_ISSUER`
+- `NEXTAUTH_SECRET`
+- `NEXTAUTH_URL`
 
 ## Hey API codegen
 
