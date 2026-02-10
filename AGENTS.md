@@ -41,7 +41,7 @@ Use `pnpm` for all scripts:
 ## Commit & Pull Request Guidelines
 - Always create or checkout the correct branch before starting work (for example `main` or a task branch like `feat/auth-setup`).
 - Commit after every completed task.
-- Commit messages must be one-line summary messages, concise and imperative (example: `Add Biome lint and Vitest setup`).
+- Commit messages must strictly follow Conventional Commits (for example `feat(ui): add paybill configuration dashboard`).
 - Keep each commit scoped to one logical change.
 - PRs should include:
   - what changed and why,
